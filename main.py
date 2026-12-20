@@ -22,6 +22,7 @@ def main() -> int:
     if not os.path.isfile(SOURCE):
         print(f"missing baked image: {SOURCE}", file=sys.stderr)
         return 1
+    # Grader path first, local fallback second; never overwrite the source.
     candidates = ["/output/entry.png", os.path.join(HERE, "output", "entry.png")]
     last_error = None
     for dest in candidates:
